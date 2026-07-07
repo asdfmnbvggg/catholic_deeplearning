@@ -1,0 +1,36 @@
+# 데이터셋
+task: CNN_hug
+
+data_files:
+  CNN:
+    raw_file: D:/python/workspace/NLP_lecture/data/cnn.json
+  BBC:
+    train_file: D:/python/workspace/NLP_lecture/data
+
+# 디멘션
+encoder_model: bert-base-uncased
+decoder_model: bert-base-uncased
+
+batch_size: 16
+logging_steps: 500
+save_steps: 500
+eval_steps: 2500
+warmup_steps: 200
+
+encoder_max_length: 512
+decoder_max_length: 128
+
+num_beams: 4
+
+# 초기화
+random_seed: 54321
+
+optimizer: adam
+optimizer_params:
+  adam:
+    lr: 5.0e-5
+    #betas: [0.7, 0.999]
+    #weight_decay: 1.0e-7
+
+# 트레이닝 프로세스
+max_epochs: 3.0
