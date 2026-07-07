@@ -1,0 +1,25 @@
+,,,,,
+,Face Recognition Evaluation Report,,,,
+,,Model name,Threshold,Target celebrity,Accuracy@10 
+,Setting #1,num1,0.5,송중기,1
+,Setting #2,num2,0.4,카리나,1
+,Setting #3,num3,0.6,윈터,1
+,add setting...,,,,
+,Celebrity inference result,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+," [결과 정리]
+각 셀마다 실행 결과를 보고 싶어 코랩으로 코드를 작성하였습니다.
+InsightFace의 ArcFace 기반 모델을 사용해 타겟 인물의 평균 임베딩을 계산하고, celeb 이미지와 유사도를 비교했습니다.
+Threshold 기반 방식으로 일정 유사도 이상인 이미지만 선택하여 Precision과 Accuracy@10을 평가했습니다.
+한글 파일명 문제를 해결하기 위해 커스텀 압축 해제 로직을 적용했습니다.
+예측 결과는 시각화 및 csv 리포트로 저장하여 정량·정성 평가가 모두 가능하도록 구성했습니다.
+기본 파일에 있는 송중기 사진 3장으로 예측을 한 결과 Accuracy@10 의 값이 1이 나왔으며, 이는 train 파일과 겹치는 사진이어서 setting 2와 3을 돌릴 때는 train 파일에 있지 않은 윈터와 카리나 사진을 이용해 실험하였습니다. 결과는 동일하게 Accuracy@10 값이 1이 나왔습니다.",,,,

@@ -1,0 +1,60 @@
+# 데이터셋
+#data 파일에 다운 받은 data 옮겨두기
+#MR데이터 한 줄에 하나씩 있음
+task: MR
+
+data_files:
+  MR: #아래 경로 수정 필요
+    pos_file: C:/Users/Catholic/PycharmProjects/pythonProject/Homework4/data/MR/rt-polarity.pos #영화리뷰 긍정적인 데이터
+    neg_file: C:/Users/Catholic/PycharmProjects/pythonProject/Homework4/data/MR/rt-polarity.neg #영화리뷰 부정적인 데이터
+    pos_test_file: C:/Users/Catholic/PycharmProjects/pythonProject/Homework4/data/MR/rt-polarity_test.pos
+    neg_test_file: C:/Users/Catholic/PycharmProjects/pythonProject/Homework4/data/MR/rt-polarity_test.neg
+oversample_train: true
+
+# 디멘션
+model: CNN
+model_params_cnn:
+  filter_lengths: [3, 4, 5] #각각의 필터에 대한 개수 입력
+  filter_counts: [100, 100, 100]
+
+batch_size: 64
+
+# 트레이닝 여부
+trainable_padding: true
+
+# 초기화
+random_seed: 54321
+embedding_file: C:/Users/Catholic/PycharmProjects/pythonProject/Homework4/data/GoogleNews-vectors-negative300.bin #여기도 경로 수정 필요
+embedding_dim: 300
+vocab_size: 30000
+use_unk_for_oov: true #training 할 때 못봤던 단어에 대해 무엇을 사용할 것인지
+
+# 레귤러리제이션
+dropout_rate: 0.5
+l2_reg_lambda: 1.0e-4
+
+optimizer: adam
+#optimizer: adadelta
+
+optimizer_params:
+  adam:
+    lr: 1.0e-3
+    #betas: [0.7, 0.999]
+    #weight_decay: 1.0e-7
+  adadelta:
+    lr: 1.0
+#    rho: 0.95
+#    eps: 1.0e-8
+
+#lr_schedule: step_exponential_decay
+lr_schedule: slanted_triangle
+lr_schedule_params:
+  step_exponential_decay:
+    gamma: 0.98
+    step_size: 1000
+  slanted_triangle:
+    cut_fraction: 0.1
+    max_min_lr_ratio: 256
+
+# 트레이닝 프로세스
+max_epochs: 100
