@@ -292,14 +292,6 @@ LLM은 모델 구조를 직접 설계하지 않아도 prompt 구성에 따라 �
 | HW9  | Text Classification    | Hugging Face Transformer        |
 | HW10 | LLM Application        | GPT-3.5 Prompting, GPT2 Chatbot |
 
----
-
-## What I Learned
-
-이 과제를 통해 딥러닝의 주요 모델 구조를 다양한 문제에 적용해볼 수 있었다.
-초기 과제에서는 MLP와 CNN을 활용하여 이미지 분류의 기본 구조를 학습하였고, 이후 ResNet, Faster R-CNN, Vision Transformer와 같이 더 복잡한 이미지 모델을 실험하였다.
-
-자연어 처리 과제에서는 TextCNN, Seq2Seq Attention, Hugging Face Transformer를 구현하며 문장 분류와 기계번역 문제를 다루었다.
 이를 통해 텍스트 데이터를 embedding으로 변환하고, 문맥 정보를 반영하여 분류 또는 생성 결과를 만드는 과정을 이해하였다.
 
 또한 GAN을 활용한 이미지 생성과 LLM prompting 실험을 통해 딥러닝 모델이 단순한 분류를 넘어 생성, 검색, 대화형 서비스까지 확장될 수 있음을 확인하였다.
