@@ -1,0 +1,17 @@
+# 데이터셋
+task: MR
+
+data_files:
+  train_file: C:/Users/Catholic/PycharmProjects/pythonProject/DL_Lecture/data/MR/train_file.csv
+  val_file: C:/Users/Catholic/PycharmProjects/pythonProject/DL_Lecture/data/MR/validation_file.csv
+  test_file: C:/Users/Catholic/PycharmProjects/pythonProject/DL_Lecture/data/MR/test_file.csv
+
+# cycle
+save_steps: 1000
+eval_steps: 1000
+warmup_ratio: 0.1 #learning rate 올렸다가 내림
+
+max_seq_length: 128
+
+# 트레이닝 프로세스
+max_epochs: 3.0
